@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="DigitalPro — automação de WhatsApp e sites para empresas. Cliente respondido na hora, mesmo fora do horário. Atendimento online, todo o Brasil." />
+<link rel="icon" href="data:," />
+<title>DigitalPro — Automação de WhatsApp e Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* DigitalPro — identidade "Delta Sinal" (tokens do branding aprovado) */
+  :root{
+    --noite:#070B09; --superficie:#0E1511; --card:#121B15; --linha:#223128;
+    --verde:#2EE66B; --verde-hover:#25C95C; --verde-profundo:#0E9F4E;
+    --verde-escuro:#0B3D22; --menta:#8FF5B5; --nevoa:#F2F7F3;
+    --cinza:#A9B8AE; --cinza-suave:#7E8F84; --sobre-verde:#04150A;
+    --display:'Sora',system-ui,sans-serif;
+    --texto:'Inter',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --raio:16px; --raio-grande:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--noite);color:var(--nevoa);
+    font-family:var(--texto);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img,svg{display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:4px}
+  .conteudo{max-width:1120px;margin:0 auto;padding:0 24px}
+  @media(min-width:861px){.conteudo{padding:0 48px}}
+
+  /* ---------- Cabeçalho ---------- */
+  .cabecalho{position:sticky;top:0;z-index:50;background:rgba(7,11,9,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--linha)}
+  .cabecalho__interno{display:flex;align-items:center;justify-content:space-between;
+    gap:16px;min-height:68px}
+  .logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+  .logo__simbolo{width:36px;height:36px;flex:none}
+  .logo__nome{font-family:var(--display);font-weight:700;font-size:23px;
+    letter-spacing:-.02em;line-height:1;color:var(--nevoa)}
+  .logo__nome span{color:var(--verde)}
+  .logo__descritor{display:block;margin-top:4px;font-family:var(--mono);font-size:9px;
+    font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--cinza)}
+  .menu{display:flex;align-items:center;gap:30px}
+  .menu a{font-size:15px;font-weight:500;color:var(--cinza);text-decoration:none;
+    display:inline-flex;align-items:center;min-height:44px}
+  .menu a:hover{color:var(--nevoa)}
+  .menu a.btn--primario{color:var(--sobre-verde)}
+  .menu a.btn--primario:hover{color:var(--sobre-verde)}
+  @media(max-width:860px){
+    .menu a:not(.btn){display:none}
+    .logo__descritor{display:none}
+    .logo__nome{font-size:20px}
+    .logo__simbolo{width:32px;height:32px}
+    .menu .btn{white-space:nowrap;padding:12px 16px}
+  }
+
+  /* ---------- Botões ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--texto);font-size:16px;font-weight:700;line-height:1.2;
+    padding:16px 28px;border-radius:12px;border:1px solid transparent;
+    text-decoration:none;cursor:pointer;text-align:center;
+    transition:background .15s,border-color .15s,color .15s}
+  .btn--primario{background:var(--verde);color:var(--sobre-verde);
+    box-shadow:0 8px 24px rgba(46,230,107,.22)}
+  .btn--primario:hover{background:var(--verde-hover)}
+  .btn--secundario{background:transparent;color:var(--nevoa);border-color:var(--linha)}
+  .btn--secundario:hover{border-color:var(--verde);color:var(--menta)}
+  .btn--pequeno{font-size:14px;padding:12px 20px;min-height:44px}
+  .btn--grande{font-size:17px;padding:19px 32px}
+
+  /* ---------- Etiquetas e títulos ---------- */
+  .etiqueta{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+    font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--verde)}
+  .etiqueta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);flex:none}
+  .titulo{font-family:var(--display);font-weight:800;line-height:1.08;
+    letter-spacing:-.02em;color:var(--nevoa);margin:0}
+  .titulo .destaque{color:var(--verde)}
+  .badge{display:inline-block;background:var(--verde-escuro);color:var(--menta);
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;
+    padding:7px 14px;border-radius:999px;white-space:nowrap}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:56px 0 64px}
+  .hero__pontos{position:absolute;inset:0 0 auto auto;width:440px;height:320px;opacity:.55;
+    background-image:radial-gradient(var(--linha) 1.5px,transparent 1.6px);background-size:28px 28px;
+    -webkit-mask-image:linear-gradient(to bottom left,#000,transparent 75%);
+            mask-image:linear-gradient(to bottom left,#000,transparent 75%)}
+  .hero__grade{position:relative;display:grid;gap:44px;align-items:center}
+  @media(min-width:961px){.hero{padding:88px 0 80px}
+    .hero__grade{grid-template-columns:1.08fr .92fr;gap:64px}}
+  .hero__titulo{font-size:clamp(36px,9vw,56px);margin:20px 0 18px}
+  .hero__sub{font-size:18px;color:var(--cinza);max-width:560px;margin:0}
+  .hero__sub strong{color:var(--nevoa);font-weight:600}
+  .hero__acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero__nota{font-size:14px;color:var(--cinza-suave);margin:18px 0 0;max-width:480px}
+  @media(max-width:560px){
+    .hero__acoes{flex-direction:column}
+    .hero__acoes .btn{width:100%}
+  }
+
+  /* Demonstração de conversa */
+  .demo{background:var(--superficie);border:1px solid var(--linha);
+    border-radius:var(--raio-grande);padding:22px}
+  .demo__topo{display:flex;align-items:center;gap:12px;padding-bottom:16px;
+    border-bottom:1px solid var(--linha);margin-bottom:18px}
+  .demo__avatar{width:42px;height:42px;border-radius:50%;background:var(--verde-escuro);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .demo__avatar svg{width:24px;height:24px}
+  .demo__nome{font-weight:600;font-size:15px;line-height:1.25}
+  .demo__status{font-size:13px;color:var(--menta);display:flex;align-items:center;gap:6px}
+  .demo__status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--verde)}
+  .balao{max-width:88%;background:var(--card);border:1px solid var(--linha);
+    border-radius:18px 18px 18px 6px;padding:13px 17px;font-size:15px;margin-bottom:12px}
+  .balao--empresa{background:var(--verde-escuro);border-color:var(--verde-escuro);
+    border-radius:18px 18px 6px 18px;margin-left:auto}
+  .balao__hora{display:block;margin-top:6px;font-size:11px;color:var(--cinza-suave);
+    font-family:var(--mono)}
+  .demo__legenda{font-size:13px;color:var(--cinza-suave);margin:14px 0 0}
+
+  /* ---------- Navegação rápida (mobile) ---------- */
+  .atalhos{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 8px}
+  .atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;
+    border:1px solid var(--linha);border-radius:999px;font-size:14px;font-weight:600;
+    color:var(--cinza);text-decoration:none;background:var(--superficie)}
+  .atalhos a:hover{border-color:var(--verde);color:var(--menta)}
+  @media(min-width:861px){.atalhos{display:none}}
+
+  /* ---------- Seções ---------- */
+  .secao{padding:64px 0;scroll-margin-top:76px}
+  .secao--superficie{background:var(--superficie);
+    border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .secao__cabecalho{max-width:720px;margin-bottom:40px}
+  .secao__cabecalho .titulo{font-size:clamp(27px,6vw,34px);font-weight:700;
+    line-height:1.15;margin:16px 0 12px}
+  .secao__cabecalho p{color:var(--cinza);margin:0;font-size:17px}
+
+  /* ---------- Cards de serviço ---------- */
+  .grade-servicos{display:grid;gap:16px}
+  @media(min-width:861px){.grade-servicos{grid-template-columns:1fr 1fr;gap:20px}}
+  .servico{background:var(--card);border:1px solid var(--linha);
+    border-radius:var(--raio);padding:28px;display:flex;flex-direction:column}
+  .servico:hover{border-color:var(--verde-escuro)}
+  .servico__topo{display:flex;align-items:flex-start;justify-content:space-between;
+    gap:14px;margin-bottom:20px}
+  .servico__icone{width:52px;height:52px;border-radius:14px;background:var(--verde-escuro);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .servico__icone svg{width:26px;height:26px;color:var(--menta)}
+  .servico__titulo{font-family:var(--display);font-weight:700;font-size:22px;
+    line-height:1.2;margin:0 0 10px}
+  .servico__texto{color:var(--cinza);margin:0}
+  .servico__paraquem{margin:18px 0 0;font-size:15px;color:var(--cinza)}
+  .servico__paraquem strong{color:var(--nevoa);font-weight:600}
+  .servico__inclui{list-style:none;margin:18px 0 0;padding:18px 0 0;
+    border-top:1px solid var(--linha);display:grid;gap:10px}
+  .servico__inclui li{position:relative;padding-left:26px;color:var(--cinza);font-size:15px}
+  .servico__inclui li::before{content:"";position:absolute;left:2px;top:8px;
+    width:9px;height:9px;border-radius:50%;background:var(--verde)}
+  .servico__rodape{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;
+    align-items:center;gap:14px}
+  .servico__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    font-weight:600;font-size:15px;color:var(--menta);text-decoration:none}
+  .servico__link:hover{color:var(--verde)}
+  .servico__prazo{font-family:var(--mono);font-size:12px;font-weight:700;
+    letter-spacing:.06em;color:var(--cinza-suave);text-transform:uppercase}
+  .nota-preco{margin:26px 0 0;color:var(--cinza);font-size:15px}
+  .nota-preco strong{color:var(--nevoa);font-weight:600}
+
+  /* ---------- Como funciona ---------- */
+  .passos{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  @media(min-width:861px){.passos{grid-template-columns:repeat(4,1fr)}}
+  .passo{background:var(--card);border:1px solid var(--linha);
+    border-radius:var(--raio);padding:26px}
+  .passo__numero{font-family:var(--mono);font-weight:700;font-size:13px;
+    letter-spacing:.14em;color:var(--verde)}
+  .passo__titulo{font-family:var(--display);font-weight:600;font-size:19px;
+    line-height:1.25;margin:14px 0 10px}
+  .passo__texto{color:var(--cinza);margin:0;font-size:15px}
+  .passo__texto strong{color:var(--nevoa);font-weight:600}
+
+  /* ---------- Exemplo ---------- */
+  .exemplo{display:grid;gap:36px;align-items:center}
+  @media(min-width:961px){.exemplo{grid-template-columns:1fr 1fr;gap:64px}}
+  .exemplo .titulo{font-size:clamp(27px,6vw,34px);font-weight:700;line-height:1.15;margin:16px 0 12px}
+  .exemplo p{color:var(--cinza);margin:0;font-size:17px;max-width:520px}
+  .exemplo__acoes{margin-top:28px}
+  .janela{border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:var(--card)}
+  .janela__barra{display:flex;align-items:center;gap:8px;padding:13px 16px;
+    background:var(--superficie);border-bottom:1px solid var(--linha)}
+  .janela__ponto{width:10px;height:10px;border-radius:50%;background:var(--linha);flex:none}
+  .janela__ponto:first-child{background:var(--verde-profundo)}
+  .janela__url{margin-left:8px;font-family:var(--mono);font-size:12.5px;color:var(--cinza);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .janela__corpo{padding:34px 28px 38px;position:relative;overflow:hidden}
+  .janela__pontos{position:absolute;inset:auto 0 0 auto;width:260px;height:180px;opacity:.5;
+    background-image:radial-gradient(var(--linha) 1.5px,transparent 1.6px);background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(to top right,#000,transparent 75%);
+            mask-image:linear-gradient(to top right,#000,transparent 75%)}
+  .janela__etiqueta{font-family:var(--mono);font-size:11px;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--verde);position:relative}
+  .janela__nome{font-family:var(--display);font-weight:800;font-size:clamp(28px,7vw,38px);
+    line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px;position:relative}
+  .janela__texto{color:var(--cinza);margin:0;max-width:400px;position:relative;font-size:15.5px}
+  .janela__cta{display:inline-block;margin-top:24px;background:var(--verde);color:var(--sobre-verde);
+    font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:10px;position:relative}
+
+  /* ---------- Dúvidas ---------- */
+  .duvidas{max-width:820px}
+  .duvida{background:var(--card);border:1px solid var(--linha);
+    border-radius:14px;margin-bottom:12px}
+  .duvida summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:19px 22px;min-height:56px}
+  .duvida summary::-webkit-details-marker{display:none}
+  .duvida summary::after{content:"+";color:var(--verde);font-family:var(--mono);
+    font-weight:700;font-size:20px;flex:none}
+  .duvida[open] summary::after{content:"–"}
+  .duvida p{color:var(--cinza);margin:0;padding:0 22px 20px}
+
+  /* ---------- CTA final ---------- */
+  .banner-cta{position:relative;overflow:hidden;border:1px solid var(--verde-escuro);
+    border-radius:var(--raio-grande);padding:40px 28px;margin-top:56px;
+    background:linear-gradient(135deg,var(--noite) 30%,var(--verde-escuro))}
+  @media(min-width:861px){.banner-cta{padding:56px}}
+  .banner-cta .titulo{font-size:clamp(28px,6.5vw,40px);max-width:620px;margin:18px 0 14px}
+  .banner-cta p{color:var(--cinza);max-width:560px;margin:0 0 30px;font-size:17px}
+  @media(max-width:560px){.banner-cta .btn{width:100%}}
+
+  /* ---------- Rodapé ---------- */
+  .rodape{background:var(--superficie);border-top:1px solid var(--linha);
+    padding:52px 0 40px;margin-top:72px}
+  .rodape__grade{display:grid;gap:36px}
+  @media(min-width:861px){.rodape__grade{grid-template-columns:1.4fr 1fr 1fr;gap:48px}}
+  .rodape__resumo{color:var(--cinza);font-size:15px;max-width:340px;margin:18px 0 0}
+  .rodape__titulo{font-family:var(--mono);font-size:12px;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--cinza-suave);margin:0 0 14px}
+  .rodape__lista{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .rodape__lista a{color:var(--cinza);text-decoration:none;font-size:15px;
+    display:inline-flex;align-items:center;min-height:40px}
+  .rodape__lista a:hover{color:var(--menta)}
+  .rodape__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+    border-top:1px solid var(--linha);margin-top:44px;padding-top:22px;
+    font-size:13px;color:var(--cinza-suave)}
+
+  /* ---------- CTA fixo no celular ---------- */
+  .cta-fixo{display:none}
+  @media(max-width:860px){
+    .cta-fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:rgba(7,11,9,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-top:1px solid var(--linha)}
+    .cta-fixo .btn{width:100%}
+    body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecalho">
+  <div class="conteudo cabecalho__interno">
+    <a class="logo" href="#inicio" aria-label="DigitalPro — início">
+      <svg class="logo__simbolo" viewBox="0 0 100 100" aria-hidden="true"><path d="M41 31 L19 85 H81" fill="none" stroke="#F2F7F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 85 L59 31" fill="none" stroke="#2EE66B" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="16" r="7" fill="#2EE66B"/></svg>
+      <span>
+        <span class="logo__nome">Digital<span>Pro</span></span>
+        <span class="logo__descritor">Automação • Sites</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#exemplo">Exemplo</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn--primario btn--pequeno" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Chamar no Direct</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__pontos" aria-hidden="true"></div>
+    <div class="conteudo hero__grade">
+      <div>
+        <span class="etiqueta">Automação de WhatsApp e sites</span>
+        <h1 class="titulo hero__titulo">Cliente chamou à noite.<br /><span class="destaque">Quem respondeu?</span></h1>
+        <p class="hero__sub">A <strong>DigitalPro</strong> monta automação de atendimento no WhatsApp e sites para empresas. <strong>Cliente respondido na hora, mesmo fora do horário.</strong> Atendimento online, todo o Brasil.</p>
+        <div class="hero__acoes">
+          <a class="btn btn--primario btn--grande" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Chamar no Direct</a>
+          <a class="btn btn--secundario btn--grande" href="#servicos">Ver serviços</a>
+        </div>
+        <p class="hero__nota">Me conta como funciona o atendimento hoje que eu te mostro uma prévia de como ficaria no seu negócio, sem compromisso.</p>
+      </div>
+
+      <div>
+        <div class="demo" aria-label="Demonstração ilustrativa de atendimento automatizado no WhatsApp">
+          <div class="demo__topo">
+            <span class="demo__avatar" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><path d="M41 31 L19 85 H81" fill="none" stroke="#F2F7F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 85 L59 31" fill="none" stroke="#2EE66B" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="16" r="7" fill="#2EE66B"/></svg>
+            </span>
+            <span>
+              <span class="demo__nome">Sua empresa</span>
+              <span class="demo__status">respondendo agora</span>
+            </span>
+          </div>
+          <div class="balao">Oi! Vocês atendem no sábado?<span class="balao__hora">21:47</span></div>
+          <div class="balao balao--empresa">Oi! Atendemos sim, das 8h às 12h. Quer que eu já deixe seu horário reservado?<span class="balao__hora">21:47 · resposta automática</span></div>
+          <div class="balao">Quero, às 10h.<span class="balao__hora">21:48</span></div>
+          <div class="balao balao--empresa">Perfeito! Me passa seu nome que deixo registrado pra equipe confirmar.<span class="balao__hora">21:48 · resposta automática</span></div>
+        </div>
+        <p class="demo__legenda">Demonstração ilustrativa de como o atendimento automatizado responde.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="conteudo">
+    <nav class="atalhos" aria-label="Atalhos da página">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#exemplo">Exemplo de site</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+  </div>
+
+  <!-- Serviços -->
+  <section class="secao secao--superficie" id="servicos">
+    <div class="conteudo">
+      <div class="secao__cabecalho">
+        <span class="etiqueta">Serviços</span>
+        <h2 class="titulo">O que eu monto para sua empresa</h2>
+        <p>Cada serviço resolve um problema concreto: responder rápido, apresentar bem e facilitar o pedido.</p>
+      </div>
+
+      <div class="grade-servicos">
+
+        <article class="servico">
+          <div class="servico__topo">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><circle cx="12" cy="11.5" r="1.6" fill="#2EE66B" stroke="none"/></svg>
+            </span>
+            <span class="badge">Resposta na hora</span>
+          </div>
+          <h3 class="servico__titulo">Automação de atendimento no WhatsApp</h3>
+          <p class="servico__texto">O cliente recebe resposta na hora, mesmo fora do horário, e a conversa chega organizada pra sua equipe continuar.</p>
+          <p class="servico__paraquem"><strong>Pra quem serve:</strong> quem perde cliente por demora na resposta ou passa o dia respondendo as mesmas perguntas.</p>
+          <ul class="servico__inclui">
+            <li>Resposta imediata, a qualquer hora</li>
+            <li>Dúvidas frequentes respondidas: horário, endereço, serviços e como agendar ou pedir</li>
+            <li>Coleta de dados de quem quer agendar ou fazer pedido</li>
+            <li>Passagem pra equipe já organizada, quando a conversa precisa de uma pessoa</li>
+          </ul>
+          <div class="servico__rodape">
+            <a class="servico__link" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Pedir prévia no Direct →</a>
+            <span class="servico__prazo">Prazo: 5 a 7 dias após os acessos</span>
+          </div>
+        </article>
+
+        <article class="servico">
+          <div class="servico__topo">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+            </span>
+          </div>
+          <h3 class="servico__titulo">Site profissional</h3>
+          <p class="servico__texto">Sua empresa apresentada num link só, com serviços e contato claros pra quem procurar no Google ou receber sua indicação.</p>
+          <p class="servico__paraquem"><strong>Pra quem serve:</strong> quem só tem Instagram e quer um endereço próprio, com cara de empresa estruturada.</p>
+          <ul class="servico__inclui">
+            <li>Apresentação da empresa e dos serviços</li>
+            <li>Caminho direto pro WhatsApp ou Direct</li>
+            <li>Funciona bem no celular, onde o cliente está</li>
+            <li>Link pronto pra bio, Google e cartão</li>
+          </ul>
+          <div class="servico__rodape">
+            <a class="servico__link" href="#exemplo">Ver exemplo de site →</a>
+            <span class="servico__prazo">Prazo: 5 dias úteis</span>
+          </div>
+        </article>
+
+        <article class="servico">
+          <div class="servico__topo">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 15h6" stroke="#2EE66B"/></svg>
+            </span>
+          </div>
+          <h3 class="servico__titulo">Landing page</h3>
+          <p class="servico__texto">Uma página direta, focada num serviço ou campanha, que apresenta a oferta e leva a pessoa pro seu atendimento.</p>
+          <p class="servico__paraquem"><strong>Pra quem serve:</strong> quem vai anunciar, lançar um serviço ou quer uma página enxuta pra captar pedidos.</p>
+          <ul class="servico__inclui">
+            <li>Texto direto, focado no que você vende</li>
+            <li>Botão de contato sempre visível</li>
+            <li>Leve e rápida no celular</li>
+            <li>Pronta pra usar em anúncio e na bio</li>
+          </ul>
+          <div class="servico__rodape">
+            <a class="servico__link" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Pedir prévia no Direct →</a>
+            <span class="servico__prazo">Prazo: 3 dias úteis</span>
+          </div>
+        </article>
+
+        <article class="servico">
+          <div class="servico__topo">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.4" fill="#2EE66B" stroke="none"/><circle cx="4" cy="12" r="1.4" fill="#2EE66B" stroke="none"/><circle cx="4" cy="18" r="1.4" fill="#2EE66B" stroke="none"/></svg>
+            </span>
+          </div>
+          <h3 class="servico__titulo">Catálogo digital</h3>
+          <p class="servico__texto">Produtos e serviços organizados num link só, pronto pra enviar no WhatsApp sem depender de foto solta ou PDF desatualizado.</p>
+          <p class="servico__paraquem"><strong>Pra quem serve:</strong> quem vende produtos ou serviços e hoje manda lista, foto ou tabela toda vez que o cliente pergunta.</p>
+          <ul class="servico__inclui">
+            <li>Itens organizados por categoria, com preços</li>
+            <li>Botão pra pedir direto no seu atendimento</li>
+            <li>Fácil de atualizar quando preço ou item muda</li>
+            <li>Link pra bio, status e conversas</li>
+          </ul>
+          <div class="servico__rodape">
+            <a class="servico__link" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Pedir prévia no Direct →</a>
+            <span class="servico__prazo">Prazo: 2 dias úteis</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="nota-preco"><strong>Valores:</strong> dependem do que sua empresa precisa, então passo no Direct, sem compromisso. Você vê a prévia antes de decidir.</p>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="secao" id="como-funciona">
+    <div class="conteudo">
+      <div class="secao__cabecalho">
+        <span class="etiqueta">Como funciona</span>
+        <h2 class="titulo">Do primeiro papo à entrega</h2>
+        <p>Sem reunião longa e sem complicação. Tudo online, no seu ritmo.</p>
+      </div>
+      <ol class="passos">
+        <li class="passo">
+          <span class="passo__numero">PASSO 01</span>
+          <h3 class="passo__titulo">Conversa no Direct</h3>
+          <p class="passo__texto">Você me conta como funciona o atendimento hoje e o que mais te toma tempo ou te faz perder cliente.</p>
+        </li>
+        <li class="passo">
+          <span class="passo__numero">PASSO 02</span>
+          <h3 class="passo__titulo">Prévia sem compromisso</h3>
+          <p class="passo__texto">Eu te mostro como ficaria no seu negócio, com o valor fechado. Se não fizer sentido, para por aí.</p>
+        </li>
+        <li class="passo">
+          <span class="passo__numero">PASSO 03</span>
+          <h3 class="passo__titulo">Aprovação e início</h3>
+          <p class="passo__texto">Aprovou, a gente começa: <strong>50% de entrada</strong> e <strong>50% só na entrega</strong>.</p>
+        </li>
+        <li class="passo">
+          <span class="passo__numero">PASSO 04</span>
+          <h3 class="passo__titulo">Entrega e ajustes</h3>
+          <p class="passo__texto">Você recebe tudo funcionando, eu te mostro como usar e a gente ajusta o que precisar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Exemplo -->
+  <section class="secao secao--superficie" id="exemplo">
+    <div class="conteudo exemplo">
+      <div>
+        <span class="etiqueta">Exemplo de site</span>
+        <h2 class="titulo">Nativa Arquitetura</h2>
+        <p>Um exemplo do tipo de site que eu monto: apresentação clara, serviços bem explicados e caminho direto pro contato. Abre aí e vê como fica no celular.</p>
+        <div class="exemplo__acoes">
+          <a class="btn btn--secundario" href="https://nativaarquitetura.vercel.app/" target="_blank" rel="noopener">Abrir o exemplo →</a>
+        </div>
+      </div>
+      <div class="janela" aria-hidden="true">
+        <div class="janela__barra">
+          <span class="janela__ponto"></span><span class="janela__ponto"></span><span class="janela__ponto"></span>
+          <span class="janela__url">nativaarquitetura.vercel.app</span>
+        </div>
+        <div class="janela__corpo">
+          <div class="janela__pontos"></div>
+          <span class="janela__etiqueta">Arquitetura</span>
+          <p class="janela__nome">Nativa<br />Arquitetura</p>
+          <p class="janela__texto">Projetos que nascem do lugar: apresentação, serviços e contato num link só.</p>
+          <span class="janela__cta">Falar com o escritório</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section class="secao" id="duvidas">
+    <div class="conteudo">
+      <div class="secao__cabecalho">
+        <span class="etiqueta">Dúvidas frequentes</span>
+        <h2 class="titulo">Antes de chamar, talvez isto ajude</h2>
+      </div>
+      <div class="duvidas">
+        <details class="duvida">
+          <summary>A automação substitui quem atende hoje?</summary>
+          <p>Não. Ela responde o básico e segura o cliente fora do horário. Quando a conversa precisa de uma pessoa, passa pra sua equipe já organizada.</p>
+        </details>
+        <details class="duvida">
+          <summary>Preciso trocar meu número de WhatsApp?</summary>
+          <p>A gente conversa antes de qualquer mudança e alinha o melhor caminho pro seu caso. Nada é alterado sem você aprovar.</p>
+        </details>
+        <details class="duvida">
+          <summary>Quanto custa?</summary>
+          <p>Depende do serviço e do tamanho do que sua empresa precisa. Me chama no Direct que eu te passo o valor fechado, sem compromisso — e você ainda vê a prévia antes de decidir.</p>
+        </details>
+        <details class="duvida">
+          <summary>Quanto tempo leva?</summary>
+          <p>Catálogo digital em 2 dias úteis, landing page em 3, site em 5 e automação de WhatsApp de 5 a 7 dias após os acessos. O prazo do seu projeto eu confirmo na prévia.</p>
+        </details>
+        <details class="duvida">
+          <summary>Você atende a minha cidade?</summary>
+          <p>Atendo sim. O trabalho é todo online, pra qualquer lugar do Brasil: conversa, prévia, entrega e ajustes pelo celular ou computador.</p>
+        </details>
+        <details class="duvida">
+          <summary>O que eu preciso enviar pra começar?</summary>
+          <p>Basicamente o que você já tem: nome da empresa, serviços, horários e as perguntas que os clientes mais fazem. O resto a gente organiza junto.</p>
+        </details>
+      </div>
+
+      <div class="banner-cta">
+        <span class="etiqueta">Próximo passo</span>
+        <h2 class="titulo">Quer ver como ficaria no seu negócio?</h2>
+        <p>Me chama no Direct, me conta como funciona o atendimento hoje e eu te mostro a prévia sem compromisso.</p>
+        <a class="btn btn--primario btn--grande" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Chamar no Direct — @digitalpro.tech</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="conteudo">
+    <div class="rodape__grade">
+      <div>
+        <a class="logo" href="#inicio" aria-label="DigitalPro — voltar ao início">
+          <svg class="logo__simbolo" viewBox="0 0 100 100" aria-hidden="true"><path d="M41 31 L19 85 H81" fill="none" stroke="#F2F7F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 85 L59 31" fill="none" stroke="#2EE66B" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="16" r="7" fill="#2EE66B"/></svg>
+          <span>
+            <span class="logo__nome">Digital<span>Pro</span></span>
+            <span class="logo__descritor">Automação • Sites</span>
+          </span>
+        </a>
+        <p class="rodape__resumo">Automação de WhatsApp e sites para empresas que não querem perder cliente por demora na resposta.</p>
+      </div>
+      <nav aria-label="Serviços">
+        <p class="rodape__titulo">Serviços</p>
+        <ul class="rodape__lista">
+          <li><a href="#servicos">Automação de WhatsApp</a></li>
+          <li><a href="#servicos">Site profissional</a></li>
+          <li><a href="#servicos">Landing page</a></li>
+          <li><a href="#servicos">Catálogo digital</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contato">
+        <p class="rodape__titulo">Contato</p>
+        <ul class="rodape__lista">
+          <li><a href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Instagram @digitalpro.tech</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#duvidas">Dúvidas frequentes</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="rodape__base">
+      <span>DigitalPro — atendimento online, todo o Brasil</span>
+      <span>© 2026 DigitalPro</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cta-fixo">
+  <a class="btn btn--primario" href="https://instagram.com/digitalpro.tech" target="_blank" rel="noopener">Chamar no Direct — @digitalpro.tech</a>
+</div>
+
+<script>
+  // Dúvidas: abrir uma fecha as outras.
+  (function () {
+    var duvidas = document.querySelectorAll('.duvida');
+    duvidas.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        duvidas.forEach(function (outra) { if (outra !== d) outra.open = false; });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
